@@ -1,0 +1,26 @@
+{
+  "album" : "Trip",
+  "albumItemTitle" : "Harbour at dawn",
+  "items" : [
+    {
+      "format" : "HEIC",
+      "sha256" : "83d397398e3cfbdea85870965839ffb61691508289e262510e439fd1ca00197f",
+      "size" : 40000,
+      "title" : "Harbour at dawn"
+    },
+    {
+      "format" : "MOV",
+      "sha256" : "426dd0f141df54d2c244e0e5e6f26901490e3bd5fcf081737df5a66ab9f393f5",
+      "size" : 1300000,
+      "title" : "Waves"
+    },
+    {
+      "format" : "PNG",
+      "sha256" : "4202964a1e8dc313febbbd117d13e30cc7fc3adc4d70a0387891dc1cd2cc7bfa",
+      "size" : 5,
+      "title" : "Tiny"
+    }
+  ],
+  "passcode" : "correct horse 7",
+  "recoveryKey" : "FVAN-Y0Y5-TJ88-BE7R-BG6E-4C33-MR3M-2Z72-N5FV-4TGP-7KSQ-1DW0-G787-020"
+}
