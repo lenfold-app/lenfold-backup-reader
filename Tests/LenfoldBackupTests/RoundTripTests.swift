@@ -1,12 +1,12 @@
-// The reader opens REAL Glassline backups. Tests/Vectors holds backups made by the Glassline app's
+// The reader opens REAL Lenfold backups. Tests/Vectors holds backups made by the Lenfold app's
 // own vault code (which this reader shares no code with), plus the SHA-256 of every original.
 
 import Foundation
 import Testing
 import CryptoKit
-@testable import GlasslineBackup
+@testable import LenfoldBackup
 
-@Suite("Glassline backup test vectors")
+@Suite("Lenfold backup test vectors")
 struct RoundTripTests {
     struct Expected: Decodable {
         struct Item: Decodable { let title: String; let format: String; let size: Int; let sha256: String }
@@ -37,19 +37,19 @@ struct RoundTripTests {
     @Test(arguments: ["argon2id", "pbkdf2-legacy"])
     func opensWithPasscode(_ name: String) throws {
         let (url, e) = try Self.vector(name)
-        check(try GlasslineBackup.open(url, credential: .passcode(e.passcode)), e)
+        check(try LenfoldBackup.open(url, credential: .passcode(e.passcode)), e)
     }
 
     @Test(arguments: ["argon2id", "pbkdf2-legacy"])
     func opensWithRecoveryKey(_ name: String) throws {
         let (url, e) = try Self.vector(name)
-        check(try GlasslineBackup.open(url, credential: .recoveryKey(e.recoveryKey.lowercased())), e)
+        check(try LenfoldBackup.open(url, credential: .recoveryKey(e.recoveryKey.lowercased())), e)
     }
 
     @Test func wrongCredentialsAreRejected() throws {
         let (url, _) = try Self.vector("argon2id")
-        #expect(throws: BackupError.wrongCredential) { try GlasslineBackup.open(url, credential: .passcode("nope")) }
-        #expect(throws: BackupError.wrongCredential) { try GlasslineBackup.open(url, credential: .recoveryKey("AAAA-BBBB")) }
+        #expect(throws: BackupError.wrongCredential) { try LenfoldBackup.open(url, credential: .passcode("nope")) }
+        #expect(throws: BackupError.wrongCredential) { try LenfoldBackup.open(url, credential: .recoveryKey("AAAA-BBBB")) }
     }
 
     @Test func anyAlterationOrTruncationIsDetected() throws {
@@ -63,18 +63,18 @@ struct RoundTripTests {
             altered[offset] ^= 0x01
             let f = tmp.appendingPathComponent("altered-\(offset).glassline")
             try altered.write(to: f)
-            #expect(throws: (any Error).self, "byte \(offset) flipped") { try GlasslineBackup.open(f, credential: .passcode(e.passcode)) }
+            #expect(throws: (any Error).self, "byte \(offset) flipped") { try LenfoldBackup.open(f, credential: .passcode(e.passcode)) }
         }
         let cut = tmp.appendingPathComponent("cut.glassline")
         try bytes.prefix(bytes.count - 100).write(to: cut)
-        #expect(throws: (any Error).self) { try GlasslineBackup.open(cut, credential: .passcode(e.passcode)) }
+        #expect(throws: (any Error).self) { try LenfoldBackup.open(cut, credential: .passcode(e.passcode)) }
         let notBackup = tmp.appendingPathComponent("photo.jpg")
         try Data("hello".utf8).write(to: notBackup)
-        #expect(throws: BackupError.notABackup) { try GlasslineBackup.open(notBackup, credential: .passcode(e.passcode)) }
+        #expect(throws: BackupError.notABackup) { try LenfoldBackup.open(notBackup, credential: .passcode(e.passcode)) }
     }
 
     @Test func malformedRecoveryKeysAreRejected() {
-        #expect(GlasslineBackup.decodeRecoveryKey("not-a-key") == nil)
-        #expect(GlasslineBackup.decodeRecoveryKey("") == nil)
+        #expect(LenfoldBackup.decodeRecoveryKey("not-a-key") == nil)
+        #expect(LenfoldBackup.decodeRecoveryKey("") == nil)
     }
 }

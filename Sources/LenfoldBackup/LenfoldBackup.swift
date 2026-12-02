@@ -1,4 +1,4 @@
-// Independent implementation of the Glassline backup format (FORMAT.md). No Glassline app code.
+// Independent implementation of the Lenfold backup format (FORMAT.md). No Lenfold app code.
 
 import Foundation
 import CryptoKit
@@ -9,7 +9,7 @@ public enum BackupError: Error, CustomStringConvertible, Equatable {
     case notABackup, malformed(String), wrongCredential, damaged(String), unsupported(String)
     public var description: String {
         switch self {
-        case .notABackup: "This isn't a Glassline backup file."
+        case .notABackup: "This isn't a Lenfold backup file."
         case .malformed(let why): "The backup file is malformed (\(why))."
         case .wrongCredential: "That passcode or recovery key doesn't open this backup."
         case .damaged(let why): "The backup is damaged or has been altered (\(why))."
@@ -68,7 +68,7 @@ struct Manifest: Decodable {
 
 // MARK: - Reading
 
-public enum GlasslineBackup {
+public enum LenfoldBackup {
     static let magic = Data("GLAR1\n".utf8)
 
     /// Opens, decrypts and authenticates the whole backup. Throws without returning partial data.

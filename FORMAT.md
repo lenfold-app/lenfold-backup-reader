@@ -1,6 +1,8 @@
-# Glassline backup file format (GLAR1)
+# Lenfold backup file format (GLAR1)
 
-This document is enough to write your own reader for a Glassline backup (`.glassline` file), in any language, without Glassline. `glassline-backup-reader` in this folder is one independent implementation of it.
+> Lenfold was called Glassline until December 2026. Backups keep the `.glassline` file extension, and this reader opens backups made under either name.
+
+This document is enough to write your own reader for a Lenfold backup (`.glassline` file), in any language, without Lenfold. `lenfold-backup-reader` in this folder is one independent implementation of it.
 
 All integers are **big-endian**. "AES-GCM" is AES-256-GCM with a 12-byte nonce and a 16-byte tag. A **sealed box** is `nonce (12) ‖ ciphertext ‖ tag (16)`. "HKDF" is HKDF-SHA256.
 
